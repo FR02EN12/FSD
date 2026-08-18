@@ -1,1 +1,0 @@
-/home/jhp/fsd_ws/src/lane_length_pkg/drivers/ld08_driver/launch/ld08.launch.py

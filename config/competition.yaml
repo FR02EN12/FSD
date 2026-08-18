@@ -1,0 +1,79 @@
+parking_mission:
+  ros__parameters:
+    map_frame: map
+    navigate_action: /navigate_to_pose
+    auto_start: false
+    auto_start_delay_sec: 3.0
+
+    # Drawing coordinates are already map-frame coordinates. Do not add map origin.
+    start_pose: [1.8, 0.9, 3.14]
+    zone_a_pose: [0.0, 4.2, 0.0]
+    zone_a_entry_pose: [0.9, 4.2, 0.0]
+    zone_b_pose: [2.1, 3.3, -1.57]
+    zone_b_entry_pose: [2.75, 2.55, -1.57]
+
+    # A is a straight reverse T-parking entry. B is a reverse S-curve.
+    a_control_distance_m: 0.35
+    b_control_distance_m: 0.45
+    path_samples: 61
+    parking_hold_sec: 2.0
+    nav_timeout_sec: 120.0
+    parking_timeout_sec: 60.0
+    step_delay_sec: 0.5
+
+parking_path_controller:
+  ros__parameters:
+    map_frame: map
+    base_frame: base_link
+    control_hz: 20.0
+    lookahead_distance_m: 0.28
+    reverse_lookahead_distance_m: 0.24
+    # Xycar's measured minimum rolling command is 4 x 0.08 = 0.32 m/s.
+    forward_speed_mps: 0.40
+    reverse_speed_mps: 0.40
+    minimum_speed_mps: 0.32
+    max_angular_speed_rps: 0.60
+    position_tolerance_m: 0.06
+    yaw_tolerance_rad: 0.20
+    final_yaw_gain: 1.8
+    allow_in_place_final_rotation: false
+
+parking_command_mux:
+  ros__parameters:
+    control_hz: 20.0
+    source_timeout_sec: 0.5
+    nav_cmd_topic: /cmd_vel_nav
+    parking_cmd_topic: /cmd_vel_parking
+    output_cmd_topic: /cmd_vel_selected
+    source_topic: /parking/control_source
+
+parking_safety:
+  ros__parameters:
+    control_hz: 20.0
+    input_cmd_topic: /cmd_vel_selected
+    output_cmd_topic: /cmd_vel
+    scan_topic: /scan
+    emergency_stop_topic: /parking/emergency_stop
+    command_timeout_sec: 0.5
+    scan_timeout_sec: 0.5
+    require_scan: true
+    use_ultrasonic: true
+    require_ultrasonic: false
+    ultrasonic_topic: /xycar_ultrasonic
+    ultrasonic_timeout_sec: 0.5
+    # Xycar sensor order: L, FL, FM, FR, R, BR, BM, BL (centimeters).
+    ultrasonic_front_indices: [1, 2, 3]
+    ultrasonic_rear_indices: [5, 6, 7]
+    ultrasonic_front_stop_cm: 25
+    ultrasonic_rear_stop_cm: 18
+    scan_yaw_offset_rad: 0.0
+    corridor_half_width_m: 0.20
+    front_stop_distance_m: 0.20
+    # Zone A has about 0.08 m footprint margin on the supplied map.
+    rear_stop_distance_m: 0.14
+    rotation_stop_radius_m: 0.40
+    min_obstacle_points: 2
+    max_linear_speed_mps: 0.50
+    max_angular_speed_rps: 0.65
+    max_linear_accel_mps2: 0.80
+    max_angular_accel_rps2: 1.5

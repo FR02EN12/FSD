@@ -1,0 +1,106 @@
+# Driver values are copied from C:/Users/smko1/Desktop/src/xycar_device.
+xycar_lidar_node:
+  ros__parameters:
+    port: /dev/ttyLIDAR
+    frame_id: laser_frame
+    ignore_array: ""
+    baudrate: 512000
+    lidar_type: 1
+    device_type: 0
+    sample_rate: 4
+    intensity_bit: 10
+    abnormal_check_count: 4
+    fixed_resolution: true
+    reversion: true
+    inverted: true
+    auto_reconnect: true
+    isSingleChannel: false
+    intensity: true
+    support_motor_dtr: false
+    angle_max: 180.0
+    angle_min: -180.0
+    range_max: 16.0
+    range_min: 0.1
+    frequency: 10.0
+    invalid_range_is_inf: false
+
+imu_node:
+  ros__parameters:
+    port: /dev/ttyIMU
+    frame_header: base_imu_link
+    accel_x_min: -250.0
+    accel_x_max: 250.0
+    accel_y_min: -250.0
+    accel_y_max: 250.0
+    accel_z_min: -250.0
+    accel_z_max: 250.0
+    magn_x_min: -600.0
+    magn_x_max: 600.0
+    magn_y_min: -600.0
+    magn_y_max: 600.0
+    magn_z_min: -600.0
+    magn_z_max: 600.0
+    publish_magnetometer: false
+    calibration_magn_use_extended: false
+    magn_ellipsoid_center: [0, 0, 0]
+    imu_yaw_calibration: 0.0
+    gyro_average_offset_x: 0.0
+    gyro_average_offset_y: 0.0
+    gyro_average_offset_z: 0.0
+    orientation_covariance: [0.0025, 0.0, 0.0,
+                             0.0, 0.0025, 0.0,
+                             0.0, 0.0, 0.0025]
+    velocity_covariance: [0.002, 0.0, 0.0,
+                          0.0, 0.002, 0.0,
+                          0.0, 0.0, 0.002]
+    acceleration_covariance: [0.04, 0.0, 0.0,
+                              0.0, 0.04, 0.0,
+                              0.0, 0.0, 0.04]
+    magnetic_field_covariance: [0.0, 0.0, 0.0,
+                                0.0, 0.0, 0.0,
+                                0.0, 0.0, 0.0]
+
+xycar_motor_bridge:
+  ros__parameters:
+    control_hz: 20.0
+    cmd_vel_topic: /cmd_vel
+    motor_topic: /xycar_motor
+    status_topic: /parking/xycar_motor_status
+    command_timeout_sec: 0.3
+    # Initial geometry values. Measure these on the competition vehicle.
+    wheelbase_m: 0.26
+    max_steering_rad: 0.45
+    steering_sign: -1.0
+    logical_steer_at_max: 100.0
+    minimum_linear_mps: 0.02
+    # Measured values from track_drive/config/car.yaml.
+    steer_trim: -20.0
+    steer_scale: 0.42
+    steer_limit_left: -32.0
+    steer_limit_right: 62.0
+    slew_angle_per_tick: 8.0
+    slew_speed_per_tick: 1.5
+    speed_deadzone: 4.0
+    allow_reverse: true
+    cmd_to_ms: 0.08
+
+xycar_odometry:
+  ros__parameters:
+    publish_rate_hz: 30.0
+    imu_topic: /imu
+    vesc_topic: /vesc/state
+    motor_topic: /xycar_motor
+    odom_topic: /odom
+    status_topic: /parking/odometry_status
+    odom_frame: odom
+    base_frame: base_link
+    imu_timeout_sec: 0.3
+    vesc_timeout_sec: 0.3
+    motor_timeout_sec: 0.3
+    erpm_per_ms: 4614.0
+    cmd_to_ms: 0.08
+    # xycar_imu writes transforms3d (w,x,y,z) into ROS fields (x,y,z,w).
+    legacy_quaternion_order: true
+    zero_yaw_on_first_imu: true
+    # Keep false for localization safety; only enable without VESC telemetry.
+    use_motor_speed_fallback: false
